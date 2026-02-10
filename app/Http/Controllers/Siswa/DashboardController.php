@@ -35,7 +35,7 @@ class DashboardController extends Controller
         $activeLabs = Labor::whereHas('jadwal', function($query) {
                 $query->whereDate('start', now())
                     ->where('start', '<=', now())
-                    ->where('end', '>=', now())
+                    ->where('end', '>=', now());
             })
             ->count();
         

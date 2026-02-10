@@ -61,42 +61,67 @@
     <div class="row">
         <div class="col-lg-8">
             <div class="form-card">
-                <form action="{{ route('siswa.laporan.store') }}" method="POST">
+                <form action="{{ route('siswa.laporan.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     
-                    <div class="form-group">
-                        <label for="nama_alat" class="form-label required">Nama Alat/Perangkat</label>
-                        <input type="text" class="form-control @error('nama_alat') is-invalid @enderror" id="nama_alat" name="nama_alat" value="{{ old('nama_alat') }}" required>
-                        @error('nama_alat')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="nama_alat" class="form-label required">Nama Alat/Perangkat</label>
+                            <input type="text" class="form-control @error('nama_alat') is-invalid @enderror" id="nama_alat" name="nama_alat" value="{{ old('nama_alat') }}" placeholder="Contoh: Monitor PC 05" required>
+                            @error('nama_alat')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="labor_id" class="form-label required">Laboratorium</label>
+                            <select class="form-select @error('labor_id') is-invalid @enderror" id="labor_id" name="labor_id" required>
+                                <option value="" disabled selected>Pilih Laboratorium</option>
+                                @foreach($laborList as $lab)
+                                    <option value="{{ $lab->id }}" {{ old('labor_id') == $lab->id ? 'selected' : '' }}>
+                                        {{ $lab->nama_labor }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('labor_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
                     </div>
-                    
-                    <div class="form-group">
-                        <label for="lokasi" class="form-label required">Lokasi Laboratorium</label>
-                        <select class="form-select @error('lokasi') is-invalid @enderror" id="lokasi" name="lokasi" required>
-                            <option value="" disabled selected>Pilih Laboratorium</option>
-                            @foreach($laborList as $lab)
-                                <option value="{{ $lab->nama_labor }}" {{ old('lokasi') == $lab->nama_labor ? 'selected' : '' }}>
-                                    {{ $lab->nama_labor }} @if($lab->kode) ({{ $lab->kode }}) @endif
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="tingkat_kerusakan" class="form-label required">Tingkat Kerusakan</label>
+                            <select name="tingkat_kerusakan" class="form-select @error('tingkat_kerusakan') is-invalid @enderror" required>
+                                <option value="" disabled selected>Pilih Tingkat</option>
+                                @foreach($tingkatOptions as $value => $label)
+                                <option value="{{ $value }}" {{ old('tingkat_kerusakan') == $value ? 'selected' : '' }}>
+                                    {{ $label }}
                                 </option>
-                            @endforeach
-                        </select>
-                        @error('lokasi')
-                        <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                                @endforeach
+                            </select>
+                            @error('tingkat_kerusakan')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="foto" class="form-label">Foto Kerusakan (Opsional)</label>
+                            <input type="file" class="form-control @error('foto') is-invalid @enderror" id="foto" name="foto" accept="image/*">
+                            @error('foto')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
                     </div>
                     
                     <div class="form-group">
                         <label for="deskripsi_kerusakan" class="form-label required">Deskripsi Kerusakan</label>
-                        <textarea class="form-control @error('deskripsi_kerusakan') is-invalid @enderror" id="deskripsi_kerusakan" name="deskripsi_kerusakan" rows="5" required>{{ old('deskripsi_kerusakan') }}</textarea>
+                        <textarea class="form-control @error('deskripsi_kerusakan') is-invalid @enderror" id="deskripsi_kerusakan" name="deskripsi_kerusakan" rows="5" placeholder="Jelaskan detail kerusakan yang terjadi..." required>{{ old('deskripsi_kerusakan') }}</textarea>
                         @error('deskripsi_kerusakan')
                         <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
-                        <div class="form-text">Jelaskan dengan detail kerusakan yang terjadi agar dapat ditindaklanjuti dengan tepat</div>
                     </div>
                     
-                    <input type="hidden" name="nama_pelapor" value="{{ Auth::user()->nama }}">
                     <input type="hidden" name="tanggal_laporan" value="{{ date('Y-m-d') }}">
                     
                     <div class="form-group mb-0">

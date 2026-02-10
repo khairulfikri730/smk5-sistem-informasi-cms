@@ -1,0 +1,12 @@
+[
+    "id",
+    "nama_labor",
+    "kode",
+    "jenis",
+    "deskripsi",
+    "created_at",
+    "updated_at",
+    "penanggung_jawab",
+    "teknisi",
+    "foto"
+]

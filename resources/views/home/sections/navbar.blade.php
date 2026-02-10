@@ -51,7 +51,7 @@
                     </a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="{{ route('perpustakaan.buku.index') }}">Perpustakaan</a></li>
-                        <li><a class="dropdown-item" href="{{ Auth::check() && Auth::user()->role == 'siswa' ? route('siswa.labor.index') : route('lab.dashboard') }}">Laboratorium</a></li>
+                        <li><a class="dropdown-item" href="{{ Auth::check() ? (Auth::user()->role == 'siswa' ? route('siswa.labor.index') : (Auth::user()->role == 'guru' ? route('guru.pinjam-alat.index') : route('lab.dashboard'))) : route('lab.dashboard') }}">Laboratorium</a></li>
                         <li><a class="dropdown-item" href="{{ route('magang.dashboard') }}">Program Magang</a></li>
                         <li><a class="dropdown-item" href="{{ route('ppdb.index') }}">PPDB</a></li>
                     </ul>

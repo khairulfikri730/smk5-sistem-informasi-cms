@@ -28,4 +28,8 @@ class Laboratorium extends Model
         'end'
     ];
 
+    public function labor()
+    {
+        return $this->belongsTo(Labor::class, 'labor', 'kode');
+    }
 }

@@ -13,15 +13,17 @@ class CreateCourseSiswaTable extends Migration
      */
     public function up()
     {
-        Schema::create('course_siswa', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('course_id')->constrained('courses')->onDelete('cascade');
-            $table->foreignId('siswa_id')->constrained('siswa')->onDelete('cascade'); // Specify 'siswa' explicitly
-            $table->timestamps();
-            
-            // Mencegah duplikasi data
-            $table->unique(['course_id', 'siswa_id']);
-        });
+        if (!Schema::hasTable('course_siswa')) {
+            Schema::create('course_siswa', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('course_id')->constrained('courses')->onDelete('cascade');
+                $table->foreignId('siswa_id')->constrained('siswa')->onDelete('cascade'); // Specify 'siswa' explicitly
+                $table->timestamps();
+                
+                // Mencegah duplikasi data
+                $table->unique(['course_id', 'siswa_id']);
+            });
+        }
     }
 
     /**

@@ -28,6 +28,13 @@
                     <span class="menu-text">Inventaris</span>
                 </a>
             </li>
+
+            <li class="{{ request()->routeIs('siswa.pinjam-alat.*') ? 'active' : '' }}">
+                <a href="{{ route('siswa.pinjam-alat.index') }}" data-title="Peminjaman Alat">
+                    <i class="bi bi-cart4"></i>
+                    <span class="menu-text">Peminjaman Alat</span>
+                </a>
+            </li>
             
             <li class="{{ request()->routeIs('siswa.laporan.*') ? 'active' : '' }}">
                 <a href="{{ route('siswa.laporan.index') }}" data-title="Laporan">

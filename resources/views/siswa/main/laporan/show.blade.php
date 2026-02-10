@@ -161,10 +161,10 @@
                         <div class="detail-value">{{ $laporan->deskripsi_kerusakan }}</div>
                     </div>
                     
-                    @if(isset($laporan->lokasi))
+                    @if($laporan->labor)
                     <div class="mb-4">
-                        <div class="detail-label">Lokasi</div>
-                        <div class="detail-value">{{ $laporan->lokasi }}</div>
+                        <div class="detail-label">Laboratorium</div>
+                        <div class="detail-value">{{ $laporan->labor->nama_labor }}</div>
                     </div>
                     @endif
                 </div>

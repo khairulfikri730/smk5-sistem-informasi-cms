@@ -107,11 +107,18 @@
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="kategori" class="form-label required">Kategori</label>
-                                <input type="text" class="form-control @error('kategori') is-invalid @enderror" id="kategori" name="kategori" value="{{ old('kategori') }}" required>
+                                <select class="form-select @error('kategori') is-invalid @enderror" id="kategori" name="kategori" required>
+                                    <option value="" disabled selected>Pilih Kategori</option>
+                                    @foreach($kategoriList as $kategori)
+                                        <option value="{{ $kategori->nama_kategori }}" {{ old('kategori') == $kategori->nama_kategori ? 'selected' : '' }}>
+                                            {{ $kategori->nama_kategori }}
+                                        </option>
+                                    @endforeach
+                                </select>
                                 @error('kategori')
                                 <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
-                                <div class="form-text">Contoh: Elektronik, Perabotan, Alat Praktikum, dll.</div>
+                                <div class="form-text">Pilih kategori yang sesuai.</div>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -131,9 +138,11 @@
                                 <label for="kondisi" class="form-label required">Kondisi</label>
                                 <select class="form-select @error('kondisi') is-invalid @enderror" id="kondisi" name="kondisi" required>
                                     <option value="" disabled selected>Pilih Kondisi</option>
-                                    <option value="Baik" {{ old('kondisi') == 'Baik' ? 'selected' : '' }}>Baik</option>
-                                    <option value="Rusak Ringan" {{ old('kondisi') == 'Rusak Ringan' ? 'selected' : '' }}>Rusak Ringan</option>
-                                    <option value="Rusak Berat" {{ old('kondisi') == 'Rusak Berat' ? 'selected' : '' }}>Rusak Berat</option>
+                                    @foreach($kondisiOptions as $key => $label)
+                                        <option value="{{ $key }}" {{ old('kondisi') == $key ? 'selected' : '' }}>
+                                            {{ $label }}
+                                        </option>
+                                    @endforeach
                                 </select>
                                 @error('kondisi')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -142,19 +151,20 @@
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="lokasi" class="form-label required">Lokasi</label>
-                                <select class="form-select @error('lokasi') is-invalid @enderror" id="lokasi" name="lokasi" required>
+                                <label for="labor_id" class="form-label required">Laboratorium</label>
+                                <select class="form-select @error('labor_id') is-invalid @enderror" id="labor_id" name="labor_id" required>
                                     <option value="" disabled selected>Pilih Laboratorium</option>
                                     @foreach($laborList as $lab)
-                                        <option value="{{ $lab->nama_labor }}" {{ old('lokasi') == $lab->nama_labor ? 'selected' : '' }}>
+                                        <option value="{{ $lab->id }}" {{ old('labor_id') == $lab->id ? 'selected' : '' }}>
                                             {{ $lab->nama_labor }} @if($lab->kode) ({{ $lab->kode }}) @endif
                                         </option>
                                     @endforeach
                                 </select>
-                                @error('lokasi')
+                                @error('labor_id')
                                 <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                                 <div class="form-text">Pilih laboratorium tempat inventaris ini berada</div>
+                                <input type="hidden" name="lokasi" id="lokasi" value="">
                             </div>
                         </div>
                     </div>
@@ -275,6 +285,12 @@
                 <span>Pratinjau Gambar</span>
             </div>
         `;
+    });
+
+    // Auto-fill lokasi based on labor_id selection
+    document.getElementById('labor_id').addEventListener('change', function() {
+        const selectedText = this.options[this.selectedIndex].text;
+        document.getElementById('lokasi').value = selectedText;
     });
 </script>
 @endsection

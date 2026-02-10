@@ -1,0 +1,10 @@
+[
+    "id",
+    "labor",
+    "start",
+    "end",
+    "created_at",
+    "updated_at",
+    "keterangan",
+    "hari"
+]

@@ -97,8 +97,17 @@ class LaboratoriumController extends Controller
         $title = 'Dashboard Laboratorium';
         $header = 'Sistem Informasi Laboratorium SMK';
         
-        // If user is authenticated, redirect to admin dashboard
+        // If user is authenticated, redirect based on role
         if (auth()->check()) {
+            $user = auth()->user();
+            if ($user->role == 'guru') {
+                // Redirect guru to equipment borrowing page
+                return redirect()->route('guru.pinjam-alat.index');
+            }
+            if ($user->role == 'siswa') {
+                // Redirect siswa to labor index
+                return redirect()->route('siswa.labor.index');
+            }
             return redirect()->route('admin.dashboard');
         }
         

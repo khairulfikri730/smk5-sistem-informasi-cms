@@ -16,14 +16,14 @@ class CreateSiswaTable extends Migration
         Schema::create('siswa', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('id')->on('users')->onDelete('cascade');
-            $table->foreignId('kelas_id')->nullable()->change();
+            $table->foreignId('kelas_id')->nullable();
             $table->string('nisn')->unique();
-            $table->string('kelas')->nullable(false)->change();
-            $table->string('jurusan')->nullable(false)->change();
-            $table->string('jenis_kelamin')->nullable(false)->default('Laki-laki')->change();
-            $table->date('tanggal_lahir')->nullable(false)->default(now())->change();
-            $table->text('alamat')->nullable(false)->default('Belum diisi')->change();
-            $table->string('no_hp')->nullable(false)->default('Belum diisi')->change();
+            $table->string('kelas');
+            $table->string('jurusan');
+            $table->string('jenis_kelamin')->default('Laki-laki');
+            $table->date('tanggal_lahir')->default(now());
+            $table->text('alamat')->default('Belum diisi');
+            $table->string('no_hp')->default('Belum diisi');
             $table->timestamps();
         });
     }

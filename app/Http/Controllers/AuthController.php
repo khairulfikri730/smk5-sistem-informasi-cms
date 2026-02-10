@@ -35,14 +35,20 @@ class AuthController extends Controller
                     return redirect()->intended('/admin/manage');
                 case 'admin_ppdb':
                     return redirect()->intended('/ppdb/laporan');
-                case 'admin_lab':
-                    return redirect()->intended('/admin/dashboard');
+
                 case 'admin_sa':
                     return redirect()->intended('/sistem-akademik/dashboard');
                 case 'admin_perpus':
                     return redirect()->intended('/perpustakaan/buku');
                 case 'admin_magang':
                     return redirect()->intended('/magang/dashboard');
+                case 'admin_lab':
+                case 'teknisi':
+                case 'kepala_lab':
+                    return redirect()->intended('/admin/dashboard');
+                case 'kepala_sekolah':
+                case 'wakasek_akademik':
+                    return redirect()->intended('/admin/dashboard');
                 case 'wakil_perusahaan':
                     return redirect()->route('magang.wakil_perusahaan.dashboard');
                 case 'guru':

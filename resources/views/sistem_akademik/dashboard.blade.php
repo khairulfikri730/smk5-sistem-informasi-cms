@@ -433,7 +433,7 @@
                     <i class="bi bi-people"></i>
                 </div>
                 <div class="stat-value">
-                    {{ App\Models\Siswa::whereHas('course', function($query) {
+                    {{ App\Models\Siswa::whereHas('courses', function($query) {
                         $query->where('guru_id', Auth::user()->id);
                     })->count() }}
                 </div>

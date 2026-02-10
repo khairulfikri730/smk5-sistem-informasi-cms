@@ -142,16 +142,14 @@ Route::prefix('perpustakaan')->name('perpustakaan.')->group(function () {
 });
 
 // Laboratorium Admin
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:super_admin,admin_lab'])->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:super_admin,admin_lab,teknisi,kepala_lab,kepala_sekolah,wakasek_akademik'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'admin'])->name('dashboard');
     Route::get('/kelola-inventaris', [AdminInventarisController::class, 'index'])->name('kelola.inv');
     Route::post('/kelola-inventaris', [AdminInventarisController::class, 'store'])->name('kelola.inv.post');
     Route::get('/kelola-peminjaman', [AdminInventarisController::class, 'pinjam'])->name('kelola.inv.show');
     Route::get('/kelola-peminjaman/status/{id}', [AdminInventarisController::class, 'status'])->name('kelola.inv.status');
     Route::post('/kelola-peminjaman/status/{id}', [AdminInventarisController::class, 'statusUpdate'])->name('kelola.inv.status.update');
-    Route::prefix('admin')->name('admin.')->group(function () {
-    Route::resource('kelola/lab', LaboratoriumController::class);
-});
+
 
     // New routes for Jadwal CRUD
     Route::resource('jadwal', JadwalLaboratoriumController::class);
@@ -159,13 +157,64 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:super_admin,ad
     // New routes for Inventaris CRUD
     Route::resource('inventaris', AdminInventarisController::class);
     
+    // New routes for Kategori CRUD
+    Route::resource('kategoris', \App\Http\Controllers\Admin\KategoriController::class);
+    
     // New routes for Laboratorium CRUD
     Route::resource('labor', LaborCrudController::class);
     
+    // New routes for Bahan (Materials) CRUD
+    Route::resource('bahan', \App\Http\Controllers\Admin\BahanController::class);
+    Route::post('bahan/{id}/tambah-stok', [\App\Http\Controllers\Admin\BahanController::class, 'tambahStok'])->name('bahan.tambah-stok');
+    Route::post('bahan/{id}/kurangi-stok', [\App\Http\Controllers\Admin\BahanController::class, 'kurangiStok'])->name('bahan.kurangi-stok');
+    
     Route::get('/kelola-laboratorium', [AdminLaboratoriumController::class, 'index'])->name('kelola.lab');
     Route::post('/kelola-laboratorium', [AdminLaboratoriumController::class, 'store'])->name('kelola.lab.post');
- Route::get('/kelola/laporan', [App\Http\Controllers\Admin\KerusakanController::class, 'index'])->name('kelola.laporan');
-    Route::put('/kelola/laporan/{id}', [App\Http\Controllers\Admin\KerusakanController::class, 'update'])->name('kelola.laporan.update');
+    // Kelola Laporan Kerusakan
+    Route::get('laporan', [\App\Http\Controllers\Admin\KerusakanController::class, 'index'])->name('kelola.laporan');
+    Route::get('laporan/create', [\App\Http\Controllers\Admin\KerusakanController::class, 'create'])->name('kelola.laporan.create');
+    Route::post('laporan', [\App\Http\Controllers\Admin\KerusakanController::class, 'store'])->name('kelola.laporan.store');
+    Route::put('laporan/{id}', [\App\Http\Controllers\Admin\KerusakanController::class, 'update'])->name('kelola.laporan-update');
+    Route::delete('laporan/{id}', [\App\Http\Controllers\Admin\KerusakanController::class, 'destroy'])->name('kelola.laporan.destroy');
+    Route::post('laporan/{id}/approve', [\App\Http\Controllers\Admin\KerusakanController::class, 'approve'])->name('kelola.laporan.approve');
+    Route::post('laporan/{id}/reject', [\App\Http\Controllers\Admin\KerusakanController::class, 'reject'])->name('kelola.laporan.reject');
+
+    // Peminjaman Alat Routes
+    Route::resource('pinjam-alat', \App\Http\Controllers\Admin\PinjamAlatAdminController::class);
+    Route::post('pinjam-alat/{id}/approve', [\App\Http\Controllers\Admin\PinjamAlatAdminController::class, 'approve'])->name('pinjam-alat.approve');
+    Route::post('pinjam-alat/{id}/reject', [\App\Http\Controllers\Admin\PinjamAlatAdminController::class, 'reject'])->name('pinjam-alat.reject');
+    Route::post('pinjam-alat/{id}/return', [\App\Http\Controllers\Admin\PinjamAlatAdminController::class, 'markReturned'])->name('pinjam-alat.return');
+
+    // Peminjaman Ruangan Routes
+    Route::resource('pinjam-labor', \App\Http\Controllers\Admin\PinjamLaborAdminController::class);
+    Route::put('pinjam-labor/{id}/status', [\App\Http\Controllers\Admin\PinjamLaborAdminController::class, 'updateStatus'])->name('pinjam-labor.update-status');
+    
+    // Activity Log & Settings
+    Route::get('activity-log', [\App\Http\Controllers\Admin\ActivityLogController::class, 'index'])->name('activity-log.index');
+    Route::get('lab-settings', [\App\Http\Controllers\Admin\LabSettingController::class, 'index'])->name('lab-settings.index');
+    Route::post('lab-settings', [\App\Http\Controllers\Admin\LabSettingController::class, 'update'])->name('lab-settings.update');
+
+    // Laporan Lab Routes
+    Route::get('laporan-lab', [\App\Http\Controllers\Admin\LaporanLabController::class, 'index'])->name('laporan-lab.index');
+    Route::get('laporan-lab/inventaris', [\App\Http\Controllers\Admin\LaporanLabController::class, 'inventaris'])->name('laporan-lab.inventaris');
+    Route::get('laporan-lab/peminjaman', [\App\Http\Controllers\Admin\LaporanLabController::class, 'peminjaman'])->name('laporan-lab.peminjaman');
+    Route::get('laporan-lab/peminjaman-ruangan', [\App\Http\Controllers\Admin\LaporanLabController::class, 'peminjamanRuangan'])->name('laporan-lab.peminjaman-ruangan');
+    Route::get('laporan-lab/kerusakan', [\App\Http\Controllers\Admin\LaporanLabController::class, 'kerusakan'])->name('laporan-lab.kerusakan');
+
+    // Peminjaman Eksternal (External Borrowing) Routes
+    Route::resource('pinjam-eksternal', \App\Http\Controllers\Admin\PinjamEksternalController::class);
+    Route::post('pinjam-eksternal/{id}/approve-kepala-lab', [\App\Http\Controllers\Admin\PinjamEksternalController::class, 'approveKepalaLab'])->name('pinjam-eksternal.approve-kepala-lab');
+    Route::post('pinjam-eksternal/{id}/approve-kepala-sekolah', [\App\Http\Controllers\Admin\PinjamEksternalController::class, 'approveKepalaSekolah'])->name('pinjam-eksternal.approve-kepala-sekolah');
+    Route::post('pinjam-eksternal/{id}/reject', [\App\Http\Controllers\Admin\PinjamEksternalController::class, 'reject'])->name('pinjam-eksternal.reject');
+    Route::post('pinjam-eksternal/{id}/mark-borrowed', [\App\Http\Controllers\Admin\PinjamEksternalController::class, 'markBorrowed'])->name('pinjam-eksternal.mark-borrowed');
+    Route::post('pinjam-eksternal/{id}/mark-returned', [\App\Http\Controllers\Admin\PinjamEksternalController::class, 'markReturned'])->name('pinjam-eksternal.mark-returned');
+
+    // Notifications Routes
+    Route::get('notifications', [\App\Http\Controllers\Admin\NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('notifications/{id}/read', [\App\Http\Controllers\Admin\NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::get('notifications/mark-all-read', [\App\Http\Controllers\Admin\NotificationController::class, 'markAllAsRead'])->name('notifications.mark-all-read');
+    Route::get('notifications/unread-count', [\App\Http\Controllers\Admin\NotificationController::class, 'getUnreadCount'])->name('notifications.unread-count');
+    Route::get('notifications/latest', [\App\Http\Controllers\Admin\NotificationController::class, 'getLatest'])->name('notifications.latest');
 
 });
 
@@ -239,10 +288,26 @@ Route::get('/laboratorium', function () {
 
 // Redirects for authenticated users
 Route::middleware('auth')->group(function () {
+    // Logic redirect dashboard lab berdasarkan role
     Route::get('/lab/dashboard', function () {
-        if (Auth::user()->role == 'siswa') {
+        $user = Auth::user();
+        
+        if ($user->role == 'siswa') {
             return redirect()->route('siswa.labor.index');
         }
+        
+        if ($user->isKepalaLab()) {
+            return redirect()->route('admin.kepala-lab.dashboard');
+        }
+        
+        if ($user->isWakasekAkademik()) {
+            return redirect()->route('admin.wakasek.dashboard');
+        }
+        
+        if ($user->isKepalaSekolah()) {
+            return redirect()->route('admin.kepala-sekolah.dashboard');
+        }
+        
         return redirect()->route('admin.dashboard');
     })->name('lab.dashboard');
     
@@ -263,6 +328,50 @@ Route::middleware('auth')->group(function () {
     })->name('inv.laporan');
 });
 
+// Admin Routes Group (Consolidated)
+Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () {
+    
+    // Dashboard Role-Specific Routes
+    
+    // 1. Kepala Laboratorium Routes
+    Route::middleware(['can:lab.approve-repair'])->group(function () {
+        Route::get('/kepala-lab/dashboard', [\App\Http\Controllers\Admin\KepalaLabDashboardController::class, 'index'])->name('kepala-lab.dashboard');
+        Route::get('/kepala-lab/tindak-lanjut', [\App\Http\Controllers\Admin\KepalaLabDashboardController::class, 'equipmentActions'])->name('kepala-lab.equipment-actions');
+        Route::put('/kepala-lab/tindak-lanjut/{id}', [\App\Http\Controllers\Admin\KepalaLabDashboardController::class, 'updateEquipmentAction'])->name('kepala-lab.equipment-actions.update');
+        Route::get('/kepala-lab/rekomendasi-perbaikan', [\App\Http\Controllers\Admin\KepalaLabDashboardController::class, 'repairRecommendations'])->name('kepala-lab.repair-recommendations');
+        Route::post('/kepala-lab/approve-repair/{id}', [\App\Http\Controllers\Admin\KepalaLabDashboardController::class, 'approveRepair'])->name('kepala-lab.approve-repair');
+        Route::get('/kepala-lab/rekomendasi-pengadaan', [\App\Http\Controllers\Admin\KepalaLabDashboardController::class, 'procurementRecommendations'])->name('kepala-lab.procurement-recommendations');
+        Route::post('/kepala-lab/rekomendasi-pengadaan', [\App\Http\Controllers\Admin\KepalaLabDashboardController::class, 'submitProcurementRecommendation'])->name('kepala-lab.procurement-recommendations.store');
+        Route::get('/kepala-lab/rekomendasi-penghapusan', [\App\Http\Controllers\Admin\KepalaLabDashboardController::class, 'disposalRecommendations'])->name('kepala-lab.disposal-recommendations');
+        Route::post('/kepala-lab/rekomendasi-penghapusan', [\App\Http\Controllers\Admin\KepalaLabDashboardController::class, 'submitDisposalRecommendation'])->name('kepala-lab.submit-disposal');
+    });
+
+    // 2. Wakasek Akademik Routes
+    Route::middleware(['can:lab.view-academic-reports'])->group(function () {
+        Route::get('/wakasek/dashboard', [\App\Http\Controllers\Admin\WakasekAkademikDashboardController::class, 'index'])->name('wakasek.dashboard');
+        Route::get('/wakasek/jadwal', [\App\Http\Controllers\Admin\WakasekAkademikDashboardController::class, 'schedule'])->name('wakasek.schedule');
+        Route::get('/wakasek/intensitas', [\App\Http\Controllers\Admin\WakasekAkademikDashboardController::class, 'usageIntensity'])->name('wakasek.usage-intensity');
+        Route::get('/wakasek/penggunaan-kelas', [\App\Http\Controllers\Admin\WakasekAkademikDashboardController::class, 'classUsage'])->name('wakasek.class-usage');
+        Route::get('/wakasek/laporan-akademik', [\App\Http\Controllers\Admin\WakasekAkademikDashboardController::class, 'academicReport'])->name('wakasek.academic-report');
+    });
+
+    // 3. Kepala Sekolah Routes
+    Route::middleware(['can:lab.approve-disposal'])->group(function () {
+        Route::get('/kepala-sekolah/dashboard', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'index'])->name('kepala-sekolah.dashboard');
+        Route::get('/kepala-sekolah/laporan-global', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'globalReport'])->name('kepala-sekolah.global-report');
+        Route::get('/kepala-sekolah/persetujuan-penghapusan', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'disposalApprovals'])->name('kepala-sekolah.disposal-approvals');
+        Route::put('/kepala-sekolah/persetujuan-penghapusan/{id}/approve', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'approveDisposal'])->name('kepala-sekolah.disposal-approvals.approve');
+        Route::put('/kepala-sekolah/persetujuan-penghapusan/{id}/reject', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'rejectDisposal'])->name('kepala-sekolah.disposal-approvals.reject');
+        Route::get('/kepala-sekolah/persetujuan-eksternal', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'externalBorrowingApprovals'])->name('kepala-sekolah.external-borrowing-approvals');
+        Route::post('/kepala-sekolah/persetujuan-eksternal/{id}/approve', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'approveExternalBorrowing'])->name('kepala-sekolah.approve-external-borrowing');
+        Route::post('/kepala-sekolah/persetujuan-eksternal/{id}/reject', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'rejectExternalBorrowing'])->name('kepala-sekolah.reject-external-borrowing');
+        Route::get('/kepala-sekolah/laporan-anggaran', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'budgetReport'])->name('kepala-sekolah.budget-report');
+        Route::get('/kepala-sekolah/persetujuan-pengadaan', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'procurementApprovals'])->name('kepala-sekolah.procurement-approvals');
+        Route::post('/kepala-sekolah/persetujuan-pengadaan/{id}/approve', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'approveProcurement'])->name('kepala-sekolah.approve-procurement');
+        Route::post('/kepala-sekolah/persetujuan-pengadaan/{id}/reject', [\App\Http\Controllers\Admin\KepalaSekolahDashboardController::class, 'rejectProcurement'])->name('kepala-sekolah.reject-procurement');
+    });
+});
+
 // Add public (unauthenticated) routes with different names
 Route::middleware('guest')->group(function () {
     Route::get('/laboratorium', [LaboratoriumController::class, 'dashboard'])->name('laboratorium.public');
@@ -278,7 +387,7 @@ Route::prefix('siswa')->name('siswa.')->middleware(['auth', 'role:siswa'])->grou
     // Laboratory schedule routes
     Route::get('/jadwal', [JadwalController::class, 'index'])->name('jadwal.index');
     Route::prefix('admin')->name('admin.')->group(function () {
-    Route::resource('jadwal', \App\Http\Controllers\Admin\JadwalController::class);
+    Route::resource('jadwal', \App\Http\Controllers\Admin\JadwalLaboratoriumController::class);
 });
 
     // Inventory routes
@@ -290,6 +399,9 @@ Route::prefix('siswa')->name('siswa.')->middleware(['auth', 'role:siswa'])->grou
     Route::get('/laporan/create', [LaporanController::class, 'create'])->name('laporan.create');
     Route::post('/laporan', [LaporanController::class, 'store'])->name('laporan.store');
     Route::get('/laporan/{id}', [LaporanController::class, 'show'])->name('laporan.show');
+
+    // Peminjaman Alat Routes
+    Route::resource('pinjam-alat', \App\Http\Controllers\Siswa\PinjamAlatController::class)->only(['index', 'create', 'store', 'show']);
 });
 
 // Student Report Routes
@@ -301,3 +413,18 @@ Route::prefix('magang/siswa')->name('magang.siswa.')->middleware(['auth', 'role:
 Route::get('/siswa/dashboard', [App\Http\Controllers\Siswa\DashboardController::class, 'index'])
     ->name('siswa.dashboard')
     ->middleware(['auth', 'role:siswa']);
+
+// Guru routes for laboratory borrowing
+Route::prefix('guru')->name('guru.')->middleware(['auth', 'role:guru'])->group(function () {
+    // Peminjaman Alat Routes
+    Route::resource('pinjam-alat', \App\Http\Controllers\Guru\PinjamAlatController::class)
+        ->only(['index', 'create', 'store', 'show']);
+    
+    // Peminjaman Ruangan Routes
+    Route::resource('pinjam-labor', \App\Http\Controllers\Guru\PinjamLaborController::class)
+        ->only(['index', 'create', 'store', 'show']);
+    
+    // Laporan Kerusakan Routes for Guru
+    Route::resource('laporan', \App\Http\Controllers\Guru\LaporanController::class)
+        ->only(['index', 'create', 'store', 'show']);
+});

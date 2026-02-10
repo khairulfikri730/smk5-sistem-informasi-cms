@@ -1,0 +1,14 @@
+[
+    "id",
+    "nama_inventaris",
+    "kategori",
+    "jumlah",
+    "kondisi",
+    "tanggal_pengadaan",
+    "lokasi",
+    "deskripsi",
+    "status",
+    "gambar",
+    "created_at",
+    "updated_at"
+]

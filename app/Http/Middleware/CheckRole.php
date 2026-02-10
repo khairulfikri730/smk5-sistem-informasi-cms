@@ -59,11 +59,16 @@ class CheckRole
             case 'admin_perpus':
                 return redirect('/perpustakaan/buku');
             case 'admin_lab':
+            case 'teknisi':
+            case 'kepala_lab':
                 return redirect('/admin/dashboard');
             case 'admin_magang':
                 return redirect('/magang/dashboard');
             case 'wakil_perusahaan':
-                return redirect('/magang/wakil_perusahaan/dashboard'); // Update this path
+                return redirect('/magang/wakil_perusahaan/dashboard');
+            case 'kepala_sekolah':
+            case 'wakasek_akademik':
+                return redirect('/admin/dashboard');
             case 'guru':
             case 'siswa':
                 return redirect('/sistem-akademik/dashboard');

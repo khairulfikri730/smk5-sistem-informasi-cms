@@ -1,0 +1,9 @@
+ID: 6 | Name: Laboratorium Desain Perumahan dan Informasi Bangunan
+ID: 7 | Name: Laboratorium Teknik Konstruksi Perumahan
+ID: 8 | Name: Laboratorium Teknik Elektronika
+ID: 9 | Name: Laboratorium Teknik Ketenagalistrikan
+ID: 10 | Name: Laboratorium Teknik Pemesinan
+ID: 11 | Name: Laboratorium Teknik Otomotif -Teknik Bisnis Sepeda Motor
+ID: 12 | Name: Laboratorium Teknik Komputer dan Jaringan 1
+ID: 13 | Name: Laboratorium Teknik Komputer dan Jaringan 2
+ID: 14 | Name: Laboratorium Teknik Otomotif-Teknik Kendaraan Ringan Otomotif

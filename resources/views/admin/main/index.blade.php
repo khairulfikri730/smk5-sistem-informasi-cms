@@ -330,15 +330,116 @@
     
     <!-- Stats Section -->
     <div class="row mb-4">
-        <div class="col-md-4 col-sm-6 mb-3">
+        <!-- 1. Data Laboratorium -->
+        <div class="col-xl-3 col-md-6 mb-4">
             <div class="stat-card fade-in-up" style="animation-delay: 0.1s">
-                <div class="stat-icon">
-                    <i class="bi bi-tools"></i>
+                <div class="stat-icon" style="background-color: rgba(13, 110, 253, 0.1); color: #0d6efd;">
+                    <i class="bi bi-building"></i>
                 </div>
-                <div class="stat-value">{{ App\Models\Inventaris::count() ?? 0 }}</div>
-                <p class="stat-label">Total Inventaris</p>
+                <div class="stat-value">{{ $stats['total_lab'] }}</div>
+                <p class="stat-label">Total Laboratorium</p>
+                <div class="mt-2 small text-muted">Akses unit lab sekolah</div>
             </div>
         </div>
+
+        <!-- 2. Jadwal Praktikum -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card fade-in-up" style="animation-delay: 0.2s">
+                <div class="stat-icon" style="background-color: rgba(102, 16, 242, 0.1); color: #6610f2;">
+                    <i class="bi bi-calendar-week"></i>
+                </div>
+                <div class="stat-value">{{ $stats['total_jadwal'] }}</div>
+                <p class="stat-label">Jadwal Praktikum</p>
+                <div class="mt-2 small text-muted">Sesi aktif tersistem</div>
+            </div>
+        </div>
+
+        <!-- 3. Inventaris -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card fade-in-up" style="animation-delay: 0.3s">
+                <div class="stat-icon" style="background-color: rgba(25, 135, 84, 0.1); color: #198754;">
+                    <i class="bi bi-tools"></i>
+                </div>
+                <div class="stat-value">{{ $stats['total_inventaris'] }}</div>
+                <p class="stat-label">Total Inventaris Alat</p>
+                @if($stats['inventaris_rusak'] > 0)
+                    <div class="mt-2 small text-danger fw-bold"><i class="bi bi-exclamation-triangle me-1"></i>{{ $stats['inventaris_rusak'] }} Perlu perhatian</div>
+                @else
+                    <div class="mt-2 small text-success">Kondisi optimal</div>
+                @endif
+            </div>
+        </div>
+
+        <!-- 4. Kategori -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card fade-in-up" style="animation-delay: 0.4s">
+                <div class="stat-icon" style="background-color: rgba(255, 193, 7, 0.1); color: #ffc107;">
+                    <i class="bi bi-tags"></i>
+                </div>
+                <div class="stat-value">{{ $stats['total_kategori'] }}</div>
+                <p class="stat-label">Kategori Inventaris</p>
+                <div class="mt-2 small text-muted">Pengelompokan alat lab</div>
+            </div>
+        </div>
+
+        <!-- 5. Bahan Habis Pakai -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card fade-in-up" style="animation-delay: 0.5s">
+                <div class="stat-icon" style="background-color: rgba(13, 202, 240, 0.1); color: #0dcaf0;">
+                    <i class="bi bi-basket2"></i>
+                </div>
+                <div class="stat-value">{{ $stats['total_bahan'] }}</div>
+                <p class="stat-label">Bahan Habis Pakai</p>
+                @if($stats['stok_rendah'] > 0)
+                    <div class="mt-2 small text-warning fw-bold"><i class="bi bi-droplet-half me-1"></i>{{ $stats['stok_rendah'] }} Stok rendah</div>
+                @else
+                    <div class="mt-2 small text-success">Stok mencukupi</div>
+                @endif
+            </div>
+        </div>
+
+        <!-- 6. Peminjaman Alat -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card fade-in-up" style="animation-delay: 0.6s">
+                <div class="stat-icon" style="background-color: rgba(253, 126, 20, 0.1); color: #fd7e14;">
+                    <i class="bi bi-arrow-left-right"></i>
+                </div>
+                <div class="stat-value">{{ $stats['pinjam_alat_pending'] }}</div>
+                <p class="stat-label">Peminjaman Alat</p>
+                <div class="mt-2 small {{ $stats['pinjam_alat_pending'] > 0 ? 'text-danger fw-bold' : 'text-muted' }}">
+                    Menunggu persetujuan
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Peminjaman Ruangan -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card fade-in-up" style="animation-delay: 0.7s">
+                <div class="stat-icon" style="background-color: rgba(214, 51, 132, 0.1); color: #d63384;">
+                    <i class="bi bi-door-open"></i>
+                </div>
+                <div class="stat-value">{{ $stats['pinjam_labor_pending'] }}</div>
+                <p class="stat-label">Peminjaman Ruangan</p>
+                <div class="mt-2 small {{ $stats['pinjam_labor_pending'] > 0 ? 'text-danger fw-bold' : 'text-muted' }}">
+                    Menunggu persetujuan
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Laporan Kerusakan -->
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card fade-in-up" style="animation-delay: 0.8s">
+                <div class="stat-icon" style="background-color: rgba(220, 53, 69, 0.1); color: #dc3545;">
+                    <i class="bi bi-journal-text"></i>
+                </div>
+                <div class="stat-value">{{ $stats['laporan_pending'] }}</div>
+                <p class="stat-label">Laporan Kerusakan</p>
+                <div class="mt-2 small {{ $stats['laporan_pending'] > 0 ? 'text-danger fw-bold' : 'text-muted' }}">
+                    Belum terselesaikan
+                </div>
+            </div>
+        </div>
+    </div>
     
     <!-- Quick Actions -->
     <div class="section-header">
@@ -346,21 +447,56 @@
     </div>
     
     <div class="quick-actions">
-        <a href="{{ route('admin.kelola.inv') }}" class="action-card fade-in-up" style="animation-delay: 0.1s">
-            <div class="action-icon">
-                <i class="bi bi-box-seam"></i>
-            </div>
-            <p class="action-title">Kelola Inventaris</p>
-        </a>
-        
-        <a href="{{ route('admin.jadwal.index') }}" class="action-card fade-in-up" style="animation-delay: 0.3s">
+        <a href="{{ route('admin.labor.index') }}" class="action-card fade-in-up" style="animation-delay: 0.1s">
             <div class="action-icon">
                 <i class="bi bi-building"></i>
             </div>
-            <p class="action-title">Kelola Lab</p>
+            <p class="action-title">Data Lab</p>
+        </a>
+
+        <a href="{{ route('admin.jadwal.index') }}" class="action-card fade-in-up" style="animation-delay: 0.2s">
+            <div class="action-icon">
+                <i class="bi bi-calendar-week"></i>
+            </div>
+            <p class="action-title">Jadwal</p>
+        </a>
+
+        <a href="{{ route('admin.inventaris.index') }}" class="action-card fade-in-up" style="animation-delay: 0.3s">
+            <div class="action-icon">
+                <i class="bi bi-tools"></i>
+            </div>
+            <p class="action-title">Inventaris</p>
+        </a>
+
+        <a href="{{ route('admin.kategoris.index') }}" class="action-card fade-in-up" style="animation-delay: 0.4s">
+            <div class="action-icon">
+                <i class="bi bi-tags"></i>
+            </div>
+            <p class="action-title">Kategori</p>
+        </a>
+
+        <a href="{{ route('admin.bahan.index') }}" class="action-card fade-in-up" style="animation-delay: 0.5s">
+            <div class="action-icon">
+                <i class="bi bi-basket2"></i>
+            </div>
+            <p class="action-title">Bahan</p>
+        </a>
+
+        <a href="{{ route('admin.pinjam-alat.index') }}" class="action-card fade-in-up" style="animation-delay: 0.6s">
+            <div class="action-icon">
+                <i class="bi bi-arrow-left-right"></i>
+            </div>
+            <p class="action-title">Pinjam Alat</p>
+        </a>
+
+        <a href="{{ route('admin.pinjam-labor.index') }}" class="action-card fade-in-up" style="animation-delay: 0.7s">
+            <div class="action-icon">
+                <i class="bi bi-door-open"></i>
+            </div>
+            <p class="action-title">Ruangan</p>
         </a>
         
-        <a href="{{ route('admin.kelola.laporan') }}" class="action-card fade-in-up" style="animation-delay: 0.4s">
+        <a href="{{ route('admin.kelola.laporan') }}" class="action-card fade-in-up" style="animation-delay: 0.8s">
             <div class="action-icon">
                 <i class="bi bi-journal-text"></i>
             </div>

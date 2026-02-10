@@ -190,7 +190,7 @@
                             </div>
                             <h3>Laboratorium</h3>
                             <p>Kelola jadwal penggunaan laboratorium, inventaris, dan pelaporan kerusakan alat dengan sistem terintegrasi.</p>
-                            <a href="{{ route('lab.dashboard') }}" class="btn-feature mt-auto">
+                            <a href="{{ Auth::check() ? (Auth::user()->role == 'siswa' ? route('siswa.labor.index') : (Auth::user()->role == 'guru' ? route('guru.pinjam-alat.index') : route('lab.dashboard'))) : route('lab.dashboard') }}" class="btn-feature mt-auto">
                                 Kunjungi <i class="fa-solid fa-arrow-right ms-1"></i>
                             </a>
                         </div>
@@ -268,7 +268,7 @@
                         <li><a href="{{ route('ppdb.index') }}"><i class="bi bi-chevron-right"></i> PPDB</a></li>
                         <li><a href="{{ route('sistem_akademik.dashboard') }}"><i class="bi bi-chevron-right"></i> Akademik</a></li>
                         <li><a href="{{ route('perpustakaan.buku.index') }}"><i class="bi bi-chevron-right"></i> Perpustakaan</a></li>
-                        <li><a href="{{ route('lab.dashboard') }}"><i class="bi bi-chevron-right"></i> Laboratorium</a></li>
+                        <li><a href="{{ Auth::check() ? (Auth::user()->role == 'siswa' ? route('siswa.labor.index') : (Auth::user()->role == 'guru' ? route('guru.pinjam-alat.index') : route('lab.dashboard'))) : route('lab.dashboard') }}"><i class="bi bi-chevron-right"></i> Laboratorium</a></li>
                         <li><a href="{{ route('magang.dashboard') }}"><i class="bi bi-chevron-right"></i> Magang</a></li>
                     </ul>
                 </div>

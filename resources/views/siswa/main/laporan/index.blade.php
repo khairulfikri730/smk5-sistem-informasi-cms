@@ -144,6 +144,7 @@
                 <thead>
                     <tr>
                         <th>No.</th>
+                        <th>Laboratorium</th>
                         <th>Nama Alat</th>
                         <th>Deskripsi Kerusakan</th>
                         <th>Tanggal Laporan</th>
@@ -157,6 +158,7 @@
                         @foreach($laporan as $index => $data)
                             <tr>
                                 <td>{{ $index + 1 }}</td>
+                                <td>{{ $data->labor->nama_labor ?? '-' }}</td>
                                 <td>{{ $data->nama_alat }}</td>
                                 <td>
                                     @if(strlen($data->deskripsi_kerusakan) > 50)

@@ -15,13 +15,22 @@ class InventarisController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
         $title = 'Inventaris Laboratorium';
         $header = 'Daftar Inventaris Laboratorium';
-        $inventaris = Inventaris::orderBy('created_at', 'desc')->get();
         
-        return view('admin.main.inventaris.index', compact('title', 'header', 'inventaris'));
+        $laborList = \App\Models\Labor::orderBy('nama_labor', 'asc')->get();
+        
+        $query = Inventaris::with('labor')->orderBy('created_at', 'desc');
+        
+        if ($request->filled('labor_id')) {
+            $query->where('labor_id', $request->labor_id);
+        }
+        
+        $inventaris = $query->get();
+        
+        return view('admin.main.inventaris.index', compact('title', 'header', 'inventaris', 'laborList'));
     }
 
     /**
@@ -36,8 +45,12 @@ class InventarisController extends Controller
         
         // Get all laboratories for the dropdown
         $laborList = \App\Models\Labor::orderBy('nama_labor', 'asc')->get();
+        // Get all categories
+        $kategoriList = \App\Models\Kategori::orderBy('nama_kategori', 'asc')->get();
+        // Get kondisi options for dropdown
+        $kondisiOptions = Inventaris::getKondisiOptions();
         
-        return view('admin.main.inventaris.create', compact('title', 'header', 'laborList'));
+        return view('admin.main.inventaris.create', compact('title', 'header', 'laborList', 'kategoriList', 'kondisiOptions'));
     }
 
     /**
@@ -87,9 +100,10 @@ public function pinjam(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'nama_inventaris' => 'required|string|max:255',
+            'labor_id' => 'required|exists:labor,id',
             'kategori' => 'required|string|max:100',
             'jumlah' => 'required|integer|min:1',
-            'kondisi' => 'required|in:Baik,Rusak Ringan,Rusak Berat',
+            'kondisi' => 'required|in:baik_sekali,baik,rusak_ringan,rusak_sedang,rusak_berat',
             'lokasi' => 'required|string|max:100',
             'tanggal_pengadaan' => 'required|date',
             'deskripsi' => 'nullable|string',
@@ -108,6 +122,7 @@ public function pinjam(Request $request)
 
         $inventaris = new Inventaris();
         $inventaris->nama_inventaris = $request->nama_inventaris;
+        $inventaris->labor_id = $request->labor_id;
         $inventaris->kategori = $request->kategori;
         $inventaris->jumlah = $request->jumlah;
         $inventaris->kondisi = $request->kondisi;
@@ -161,8 +176,12 @@ public function pinjam(Request $request)
         
         // Get all laboratories for the dropdown
         $laborList = \App\Models\Labor::orderBy('nama_labor', 'asc')->get();
+        // Get all categories
+        $kategoriList = \App\Models\Kategori::orderBy('nama_kategori', 'asc')->get();
+        // Get kondisi options for dropdown
+        $kondisiOptions = Inventaris::getKondisiOptions();
         
-        return view('admin.main.inventaris.edit', compact('title', 'header', 'inventaris', 'laborList'));
+        return view('admin.main.inventaris.edit', compact('title', 'header', 'inventaris', 'laborList', 'kategoriList', 'kondisiOptions'));
     }
 
     /**
@@ -176,9 +195,10 @@ public function pinjam(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'nama_inventaris' => 'required|string|max:255',
+            'labor_id' => 'required|exists:labor,id',
             'kategori' => 'required|string|max:100',
             'jumlah' => 'required|integer|min:1',
-            'kondisi' => 'required|in:Baik,Rusak Ringan,Rusak Berat',
+            'kondisi' => 'required|in:baik_sekali,baik,rusak_ringan,rusak_sedang,rusak_berat',
             'lokasi' => 'required|string|max:100',
             'tanggal_pengadaan' => 'required|date',
             'deskripsi' => 'nullable|string',
@@ -197,6 +217,7 @@ public function pinjam(Request $request)
 
         $inventaris = Inventaris::findOrFail($id);
         $inventaris->nama_inventaris = $request->nama_inventaris;
+        $inventaris->labor_id = $request->labor_id;
         $inventaris->kategori = $request->kategori;
         $inventaris->jumlah = $request->jumlah;
         $inventaris->kondisi = $request->kondisi;

@@ -57,5 +57,34 @@ class DataUsers extends Seeder
             'password' => Hash::make('guru'),
             'role' => 'guru',
         ]);
+
+        // Laboratory Roles
+        User::factory()->create([
+            'nama' => 'Kepala Laboratorium',
+            'email' => 'kepala.lab@gmail.com',
+            'password' => Hash::make('admin'),
+            'role' => 'kepala_lab',
+        ]);
+
+        User::factory()->create([
+            'nama' => 'Kepala Sekolah',
+            'email' => 'kepala.sekolah@gmail.com',
+            'password' => Hash::make('admin'),
+            'role' => 'kepala_sekolah',
+        ]);
+
+        User::factory()->create([
+            'nama' => 'Wakasek Akademik',
+            'email' => 'wakasek.akademik@gmail.com',
+            'password' => Hash::make('admin'),
+            'role' => 'wakasek_akademik',
+        ]);
+
+        User::factory()->create([
+            'nama' => 'Teknisi Lab',
+            'email' => 'teknisi@gmail.com',
+            'password' => Hash::make('admin'),
+            'role' => 'teknisi',
+        ]);
     }
 }

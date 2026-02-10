@@ -1,0 +1,17 @@
+[
+    {
+        "kondisi_new": "baik"
+    },
+    {
+        "kondisi_new": "baik"
+    },
+    {
+        "kondisi_new": "rusak_ringan"
+    },
+    {
+        "kondisi_new": "baik"
+    },
+    {
+        "kondisi_new": "baik"
+    }
+]
